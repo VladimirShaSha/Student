@@ -1,0 +1,108 @@
+public class Main {
+    public static void main(String[] args) {
+        Author author = new Author("Фёдор","Достоевский",6);
+        Author author2 = new Author("Николай Васильевич","Гоголь",9);
+        Author author3 = new Author("Иван", "Гауринов", 5);
+        Book book = new Book("Идиот", 1869, author, 640);
+        Book book2 = new Book("Вий", 1835, author2, 160);
+        Book book3 = new Book("Прикольный и скучный пират", 1962, author3, 30);
+//        System.out.println("_________________________________________________________________________________________________________________________");
+//        System.out.println(book);
+//        System.out.println("_________________________________________________________________________________________________________________________");
+//        System.out.println(book2);
+//        System.out.println("_________________________________________________________________________________________________________________________");
+//        System.out.println(book3);
+//        System.out.println("_________________________________________________________________________________________________________________________");
+        boolean result = book.isBig("Идиот");
+        System.out.println("Книга 'Идиот' большая: " + result);
+        boolean result2 = book.isBig("Вий");
+        System.out.println("Книга 'Вий' большая: " + result2);
+        boolean result3 = book.isBig("Прикольный и скучный пират");
+        System.out.println("Книга 'Прикольный и скучный пират' большая: " + result3);
+        boolean coincided = book.matches("Достоевский");
+        System.out.println("Книга "+ book.title+ " Имеет в названии или авторе указанное слово "+coincided);
+        boolean coincided2 = book2.matches("Достоевский");
+        System.out.println("Книга "+ book2.title+ " Имеет в названии указанное солво "+coincided2);
+        boolean coincided3 = book3.matches("пират");
+        System.out.println("Книга "+ book3.title+ " Имеет в названии указанное солво "+coincided3);
+        System.out.println("Книга "+book.title+" стоит "+book.estimatePrice("Идиот")+" руб.");
+        System.out.println("Книга "+book2.title+" стоит "+book2.estimatePrice("Вий")+" руб.");
+        System.out.println("Книга "+book3.title+" стоит "+book3.estimatePrice("Прикольный и скучный пират")+" руб.");
+        System.out.println(author);
+        System.out.println(author2);
+        System.out.println(author3);
+    }
+}
+
+
+public class Author {
+    public String name;
+    public String surname;
+    public int rating;
+
+    public Author(String name, String surname, int rating) {
+        this.name = name;
+        this.surname = surname;
+        this.rating = rating;
+    }
+
+    public String toString() {
+        return "Имя " + "'" + name + "'" + " Фамилия " + surname + " рейтинг автора " + rating;
+
+    }
+}
+
+public class Book {
+    public String title; // название книги
+    public int releaseYear; // год выпуска
+    private Author author; // автор
+ //   private String author;
+    public int pages; //количество страниц
+
+    private static final int PRICE_PER_PAGE = 3;
+    private static final int MINIMAL_PRICE = 250;
+
+    public Book(String title, int releaseYear, Author author, int pages) {
+        this.title = title;
+        this.releaseYear = releaseYear;
+        this.author = author;
+        this.pages = pages;
+    }
+
+    public boolean isBig(String title) {
+        if (this.title.equals(title) && (this.pages > 500)) {
+            //return (pages > 500) ? "Да, книга большая": "Нет, книга не большая";
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public boolean matches(String word) {
+        if (this.title.contains(word) || author.name.contains(word) || author.surname.contains(word)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+//    public int estimatePrice(String title) {
+//        this.title.equals(title);
+//        int count = this.pages * PRICE_PER_PAGE;
+//        return (count < MINIMAL_PRICE) ? PRICE_PER_PAGE : count;
+//    }
+    public int estimatePrice(String title) {
+        if (this.title.equals(title)) {
+            int count = (this.pages * PRICE_PER_PAGE)*(int) Math.floor(Math.sqrt(author.rating));
+            if (count >= MINIMAL_PRICE) {
+                return count;
+            } else {
+                return MINIMAL_PRICE;
+            }
+        }
+        return 0;
+    }
+    public String toString (){
+        return "Название "+"'"+title+"'" +" год выхода "+releaseYear+" автор "+author+" количество страниц " + pages;
+    }
+}
