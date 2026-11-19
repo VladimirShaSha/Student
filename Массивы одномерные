@@ -1,1 +1,48 @@
+import java.lang.reflect.Array;
+import java.util.Arrays;
+import java.util.Scanner;
+
+public class main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String [] products = {"Молоко", "Хлеб", "Гречневая крупа"};
+        int [] price = {50, 14, 80};
+        int [] basket = new int [3];
+        int productNumber = 0; //для номера продукта
+        int productCount = 0; //для количества
+        int sumProducts = 0; //сумма
+        System.out.println("Молоко 50 руб/шт");
+        System.out.println("Хлеб 14 руб/шт");
+        System.out.println("Гречневая крупа 80 руб/шт");
+        while (true) {
+            System.out.println("Выберите товар и количество или введите end ");
+            String input = scanner.nextLine();
+            if (input.equals("end")) {
+                sumProducts = ((basket[0] * price[0])+(basket[1] * price[1])+(basket[2] * price[2]));
+                System.out.println("Ваша корзина:");
+                for (int i = 0; i <products.length; i++) {
+                    if (basket[i] != 0) {
+                        System.out.println(products[i] +" "+ basket[i] + " шт " + price[i] +" руб/шт " + (basket[i] * price[i]) + " в сумме" );
+                    }
+                }
+                System.out.println("Итого "+ sumProducts + "руб");
+                break;
+            }
+            String [] parts = input.split(" ");
+            productNumber = Integer.parseInt(parts [0]);
+            productCount = Integer.parseInt(parts [1]);
+            switch (productNumber) {
+                case 1:
+                    basket [0] += productCount;
+                    break;
+                case 2:
+                    basket [1] += productCount;
+                    break;
+                case 3:
+                    basket [2] += productCount;
+            }
+        }
+    }
+
+}
 
